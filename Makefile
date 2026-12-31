@@ -102,10 +102,10 @@ else ifeq ($(PLATFORM),Windows)
     SMALL_LDFLAGS = -lws2_32 -lsecur32 -lcrypt32 -Wl,--gc-sections -s
 
 else
-    # Linux / BSD: epoll + OpenSSL
-    CFLAGS ?= -O3 -flto -march=native $(BASE_CFLAGS)
+    # Linux / BSD: epoll + OpenSSL (portable x86-64 for release/CI binaries)
+    CFLAGS ?= -O3 -flto -march=x86-64 -mtune=generic $(BASE_CFLAGS)
     DEBUG_CFLAGS = -g -O0 -fsanitize=address,undefined $(BASE_CFLAGS)
-    SMALL_CFLAGS = -Os -flto -march=native -ffunction-sections -fdata-sections $(BASE_CFLAGS)
+    SMALL_CFLAGS = -Os -flto -march=x86-64 -mtune=generic -ffunction-sections -fdata-sections $(BASE_CFLAGS)
     LDFLAGS = -pthread -lssl -lcrypto
     DEBUG_LDFLAGS = -pthread -lssl -lcrypto -fsanitize=address,undefined
     SMALL_LDFLAGS = $(LDFLAGS) -Wl,--gc-sections -s
